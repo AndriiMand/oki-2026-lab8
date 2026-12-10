@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Мандзюк Андрій — Головна</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background-color: #0b1628;
+            color: #ffffff;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Верхня навігаційна панель */
+        .navbar {
+            background: linear-gradient(90deg, #1d4ed8, #2563eb, #1e40af);
+            padding: 14px 36px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #60a5fa;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .brand-btn {
+            background-color: #1d4ed8;
+            color: #ffffff;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 16px;
+            padding: 8px 18px;
+            border-radius: 4px;
+            border: 1px solid #93c5fd;
+        }
+
+        .nav-group {
+            display: flex;
+            flex-wrap: wrap;
+        }
+
+        .nav-btn {
+            background-color: #1e40af;
+            color: #ffffff;
+            text-decoration: none;
+            font-size: 15px;
+            padding: 10px 20px;
+            border: 1px solid #93c5fd;
+            margin-left: -1px;
+            transition: background-color 0.2s;
+        }
+
+        .nav-btn:first-child {
+            margin-left: 0;
+        }
+
+        .nav-btn:hover,
+        .nav-btn.active {
+            background-color: #3b82f6;
+        }
+
+        /* Основний блок по центру */
+        .main-content {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 36px 20px;
+            gap: 28px;
+        }
+
+        .info-card {
+            background: linear-gradient(145deg, #2563eb, #1d4ed8);
+            border-radius: 12px;
+            padding: 32px 36px;
+            max-width: 540px;
+            width: 100%;
+            box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45);
+            border: 1px solid #60a5fa;
+        }
+
+        .info-card h1 {
+            font-size: 26px;
+            margin-bottom: 16px;
+        }
+
+        .info-card p {
+            font-size: 15px;
+            line-height: 1.55;
+            margin-bottom: 12px;
+        }
+
+        .info-card p:last-child {
+            margin-bottom: 0;
+        }
+
+        /* Соціальні мережі */
+        .socials {
+            text-align: center;
+        }
+
+        .socials-title {
+            font-size: 14px;
+            color: #cbd5e1;
+            margin-bottom: 12px;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 14px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .social-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 9px 18px;
+            border-radius: 999px;
+            background-color: #172554;
+            border: 1px solid #3b82f6;
+            color: #ffffff;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: bold;
+            transition: 0.2s;
+        }
+
+        .social-btn:hover {
+            background-color: #2563eb;
+        }
+
+        /* Нижній колонтитул */
+        footer {
+            text-align: center;
+            padding: 18px 20px;
+            font-size: 13px;
+            color: #94a3b8;
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar">
+        <a href="index.html" class="brand-btn">Андрій Мандзюк</a>
+        <div class="nav-group">
+            <a href="index.html" class="nav-btn active">Головна</a>
+            <a href="task.html" class="nav-btn">Завдання</a>
+            <a href="team.html" class="nav-btn">Моя команда</a>
+        </div>
+    </nav>
+
+    <main class="main-content">
+        <div class="info-card">
+            <h1>Привіт! Я Мандзюк Андрій</h1>
+            <p>Навчаюсь у Тернопільському національному технічному університеті імені Івана Пулюя (ТНТУ).</p>
+            <p>Студент 1-го курсу групи СІ-11.</p>
+            <p>Спеціальність: F7 — Комп'ютерна інженерія.</p>
+        </div>
+
+        <div id="contacts" class="socials">
+            <div class="socials-title">Контакти та соцмережі:</div>
+            <div class="social-links">
+                <a href="https://t.me/Andrew122111" target="_blank" rel="noopener noreferrer" class="social-btn">
+                    Telegram: @Andrew122111
+                </a>
+                <a href="https://www.instagram.com/and.r.eus/" target="_blank" rel="noopener noreferrer" class="social-btn">
+                    Instagram: @and.r.eus
+                </a>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        Автобіографія • Мандзюк Андрій • ТНТУ (СІ-11) • 2026
+    </footer>
+
+</body>
+</html>

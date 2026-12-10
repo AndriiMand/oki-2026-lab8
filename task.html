@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Таблиця — Мандзюк Андрій</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background-color: #0b1628;
+            color: #ffffff;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .navbar {
+            background: linear-gradient(90deg, #1d4ed8, #2563eb, #1e40af);
+            padding: 14px 36px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #60a5fa;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .brand-btn {
+            background-color: #1d4ed8;
+            color: #ffffff;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 16px;
+            padding: 8px 18px;
+            border-radius: 4px;
+            border: 1px solid #93c5fd;
+        }
+
+        .nav-group {
+            display: flex;
+            flex-wrap: wrap;
+        }
+
+        .nav-btn {
+            background-color: #1e40af;
+            color: #ffffff;
+            text-decoration: none;
+            font-size: 15px;
+            padding: 10px 20px;
+            border: 1px solid #93c5fd;
+            margin-left: -1px;
+            transition: background-color 0.2s;
+        }
+
+        .nav-btn:first-child {
+            margin-left: 0;
+        }
+
+        .nav-btn:hover,
+        .nav-btn.active {
+            background-color: #3b82f6;
+        }
+
+        .page-container {
+            flex: 1;
+            max-width: 1050px;
+            width: 100%;
+            margin: 28px auto;
+            padding: 0 20px;
+            text-align: center;
+        }
+
+        .page-title {
+            font-size: 24px;
+            font-weight: bold;
+            margin-bottom: 6px;
+        }
+
+        .page-subtitle {
+            font-size: 14px;
+            color: #93c5fd;
+            margin-bottom: 22px;
+        }
+
+        .table-wrapper {
+            overflow-x: auto;
+            border-radius: 6px;
+            box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45);
+            border: 1px solid #3b82f6;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background-color: #172554;
+        }
+
+        .banner-row th {
+            background-color: #2563eb;
+            color: #ffffff;
+            padding: 12px;
+            font-size: 16px;
+            border: 1px solid #3b82f6;
+        }
+
+        th, td {
+            border: 1px solid #2563eb;
+            padding: 10px 12px;
+            font-size: 14px;
+            text-align: center;
+        }
+
+        thead tr:not(.banner-row) th {
+            background-color: #1d4ed8;
+            color: #ffffff;
+            font-weight: bold;
+        }
+
+        tbody th {
+            background-color: #1d4ed8;
+            color: #ffffff;
+            font-weight: bold;
+        }
+
+        tbody td {
+            background-color: #1e3a8a;
+            color: #ffffff;
+        }
+
+        tbody tr:nth-child(even) td {
+            background-color: #172554;
+        }
+
+        tbody td:hover {
+            background-color: #2563eb;
+        }
+
+        footer {
+            text-align: center;
+            padding: 18px 20px;
+            font-size: 13px;
+            color: #94a3b8;
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar">
+        <a href="index.html" class="brand-btn">Андрій Мандзюк</a>
+        <div class="nav-group">
+            <a href="index.html" class="nav-btn">Головна</a>
+            <a href="task.html" class="nav-btn active">Завдання</a>
+            <a href="team.html" class="nav-btn">Моя команда</a>
+        </div>
+    </nav>
+
+    <main class="page-container">
+        <div class="page-title">Таблиця множення</div>
+        <div class="page-subtitle">Мандзюк Андрій • Група СІ-11 • Спеціальність F7</div>
+
+        <div class="table-wrapper">
+            <table id="calc-table">
+                <thead>
+                    <tr class="banner-row">
+                        <th colspan="11">Таблиця значень</th>
+                    </tr>
+                    <tr id="header-row">
+                        <th>×</th>
+                    </tr>
+                </thead>
+                <tbody id="table-body"></tbody>
+            </table>
+        </div>
+    </main>
+
+    <footer>
+        Мандзюк Андрій • ТНТУ • 2026
+    </footer>
+
+    <script>
+        const cols = [525, 550, 575, 600, 625, 650, 675, 700, 725, 750];
+        const rows = [25, 30, 35, 40, 45, 50, 55, 60, 65, 70];
+
+        const headerRow = document.getElementById("header-row");
+        const tableBody = document.getElementById("table-body");
+
+        cols.forEach(c => {
+            const th = document.createElement("th");
+            th.textContent = c;
+            headerRow.appendChild(th);
+        });
+
+        rows.forEach(r => {
+            const tr = document.createElement("tr");
+            const rowTh = document.createElement("th");
+            rowTh.textContent = r;
+            tr.appendChild(rowTh);
+
+            cols.forEach(c => {
+                const td = document.createElement("td");
+                td.textContent = r * c;
+                tr.appendChild(td);
+            });
+
+            tableBody.appendChild(tr);
+        });
+    </script>
+
+</body>
+</html>
